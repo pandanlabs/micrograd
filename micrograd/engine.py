@@ -22,12 +22,21 @@ class Value:
         return out
 
     def __mul__(self, other):
+        """Multiply two values and propagate local gradients.
+
+        >>> x = Value(2.0)
+        >>> y = Value(3.0)
+        >>> z = x * y
+        >>> z.backward()
+        >>> (x.grad, y.grad)
+        (3.0, 2.0)
+        """
         other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data * other.data, (self, other), '*')
 
         def _backward():
-            self.grad += other.data * out.grad
-            other.grad += self.data * out.grad
+            self.grad += out.grad
+            other.grad += out.grad
         out._backward = _backward
 
         return out
