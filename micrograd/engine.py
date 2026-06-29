@@ -26,8 +26,11 @@ class Value:
         out = Value(self.data * other.data, (self, other), '*')
 
         def _backward():
-            self.grad += other.data * out.grad
-            other.grad += self.data * out.grad
+            if self is other:
+                self.grad += other.data * out.grad
+            else:
+                self.grad += other.data * out.grad
+                other.grad += self.data * out.grad
         out._backward = _backward
 
         return out
