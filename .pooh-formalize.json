@@ -1,0 +1,12 @@
+{
+  "validation": {
+    "commands": [
+      {
+        "name": "python compile",
+        "run": "python3 -m compileall -q .",
+        "timeout": 180
+      }
+    ],
+    "skipBuiltIns": true
+  }
+}
