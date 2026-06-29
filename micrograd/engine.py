@@ -15,8 +15,11 @@ class Value:
         out = Value(self.data + other.data, (self, other), '+')
 
         def _backward():
-            self.grad += out.grad
-            other.grad += out.grad
+            if self is other:
+                self.grad += out.grad
+            else:
+                self.grad += out.grad
+                other.grad += out.grad
         out._backward = _backward
 
         return out
